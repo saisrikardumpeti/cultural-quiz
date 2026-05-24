@@ -17,32 +17,52 @@
     "dir": "dist/server",
     "entry": "index.cjs"
   },
-  "menu": {
-    "items": [
-      {
-        "label": "Create a new post",
-        "description": "cultural-quiz",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/post-create"
-      },
-      {
-        "label": "Example form",
-        "description": "Show a simple form",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/example-form"
+  "settings": {
+    "global": {
+      "openAIAPIKey": {
+        "type": "string",
+        "label": "OpenAI Key",
+        "helpText": "Uses OpenAI's cheapest model gpt-4.1-nano for generating the quiz",
+        "isSecret": true
       }
-    ]
+    },
+    "subreddit": {
+      "totalQuestions": {
+        "type": "number",
+        "defaultValue": 3,
+        "label": "Total Questions",
+        "helpText": "Total number of questions which will appear in the quiz while verfication for Cultural Contributor"
+      },
+      "correctQuestions": {
+        "type": "number",
+        "defaultValue": 2,
+        "label": "Passing Criteria",
+        "helpText": "Total number of correct answer should be given such that user will pass the quiz."
+      },
+      "questionBankThreshold": {
+        "type": "number",
+        "defaultValue": 50,
+        "label": "Question Bank Threshold",
+        "helpText": "Once this many questions have been collected in the bank, the app stops calling the AI and serves questions from the bank instead. Default: 50."
+      }
+    }
   },
-  "forms": {
-    "exampleForm": "/internal/form/example-submit"
+  "scheduler": {
+    "tasks": {
+      "expireQuiz": {
+        "endpoint": "/internal/scheduler/expireQuiz"
+      }
+    }
   },
   "triggers": {
-    "onAppInstall": "/internal/triggers/on-app-install"
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onPostCreate": "/internal/triggers/on-post-create"
   },
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "cultural_quiz_dev"
   }
 }
