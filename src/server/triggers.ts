@@ -59,8 +59,10 @@ triggers.post("/on-post-create", async (c) => {
     const originalPostId = input.post?.id || "";
     const subredditName = input.subreddit?.name || "";
 
-    const userFlairs = await reddit.getUserFlairTemplates(subredditName)
-    const isCulturalContributor = userFlairs.some(el => el.text === "Cultural Contributor")
+
+    const user = await reddit.getUserByUsername(authorName);
+    const userFlair = await user?.getUserFlairBySubreddit(subredditName);
+    const isCulturalContributor = userFlair?.flairText === "Cultural Contributor"
 
     if (isCulturalContributor) {
       return c.json({ status: "success", message: "Already a Cultural Contributor" })
@@ -74,6 +76,8 @@ triggers.post("/on-post-create", async (c) => {
     let quizData: QuizData | null = null;
 
     redditRules = await redis.get(REDIS_KEYS.RULES);
+
+    console.log(redditRules)
 
     const appSettings = await settings.getAll();
     const threshold = (appSettings['questionBankThreshold'] as number) ?? 50;
@@ -92,7 +96,6 @@ triggers.post("/on-post-create", async (c) => {
 
     if (isBankFull(bank, threshold)) {
       const sampledQuestions = sampleFromBank(bank, totalQuestions);
-      console.log(`[QuestionBank] Bank full (${bank.length}/${threshold}). Serving from cache.`);
       quizData = {
         quizTitle: "Community Rules Quiz",
         quizDescription: "Verify your post by answering these questions about the subreddit rules.",
@@ -126,7 +129,6 @@ triggers.post("/on-post-create", async (c) => {
           }
 
           const sampledQuestions = sampleFromBank(updatedBank, totalQuestions);
-          console.log(`[QuestionBank] Generated ${newlyGeneratedQuestions.length} questions. Bank now at ${updatedBank.length}/${threshold}.`);
 
           quizData = {
             quizTitle: generatedQuiz.quizTitle,

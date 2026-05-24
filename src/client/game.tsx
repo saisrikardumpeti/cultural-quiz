@@ -79,7 +79,6 @@ export function App() {
         setQuizDataLoading(true)
         const request = await fetch(`/api/quiz`)
         const jsonResponse = await request.json()
-
         if (request.status === 410 || jsonResponse.status === "expired") {
           setIsExpiredQuiz(true)
           setQuizDataLoading(false)
@@ -91,7 +90,6 @@ export function App() {
           const errorMessage = jsonResponse.message || "Failed to fetch quiz data"
           setQuizDataError(errorMessage)
           setQuizDataLoading(false)
-
         }
 
       } catch (err) {
