@@ -77,8 +77,6 @@ triggers.post("/on-post-create", async (c) => {
 
     redditRules = await redis.get(REDIS_KEYS.RULES);
 
-    console.log(redditRules)
-
     const appSettings = await settings.getAll();
     const threshold = (appSettings['questionBankThreshold'] as number) ?? 50;
     let totalQuestions = (appSettings['totalQuestions'] as number) ?? 3;
