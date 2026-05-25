@@ -25,10 +25,18 @@ triggers.post("/on-app-install", async (c) => {
       return c.json({ status: 'success', message: "rules saved successfully" }, 200)
     }
 
-    await reddit.createUserFlairTemplate({
-      subredditName,
-      text: "Cultural Contributor",
-    })
+    const existingTemplates = await reddit.getUserFlairTemplates(subredditName);
+
+    const alreadyExists = existingTemplates.some(
+      (template) => template.text === "Cultural Contributor"
+    );
+
+    if (!alreadyExists) {
+      await reddit.createUserFlairTemplate({
+        subredditName,
+        text: "Cultural Contributor",
+      });
+    }
 
     const rules = await reddit.getRules(subredditName)
 
