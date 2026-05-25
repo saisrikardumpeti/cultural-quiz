@@ -196,12 +196,14 @@ triggers.post("/on-post-create", async (c) => {
     await redis.set(`quiz:target:${quizPost.id}`, originalPostId, { expiration: new Date(Date.now() + 12 * 60 * 60 * 1000) });
     await redis.set(`quiz:owner:${quizPost.id}`, authorId, { expiration: new Date(Date.now() + 12 * 60 * 60 * 1000) });
 
+    const correctQuestionsCount = (appSettings['correctQuestions'] as number) ?? 2;
+
     // 6. MODMAIL: Send the direct link to the "Ghosted" post
     await reddit.modMail.createConversation({
       subredditName: subredditName,
       to: authorName,
-      subject: "Action Required: Culture Check",
-      body: `Hi u/${authorName},\n\nTo keep our community high-quality, please complete this 1-minute quiz to verify your post: ${quizPost.url}\n\nNote: Your post will remain hidden until this is completed. This link expires in 12 hours.`
+      subject: `Help Verify Your Post on r/${subredditName} (Culture Check 📝)`,
+      body: `Hi u/${authorName},\n\nThank you for posting to r/${subredditName}!\n\nTo maintain a supportive, high-quality community, we use a quick, interactive Culture Quiz to introduce new members to our rules and culture before their posts go live.\n\n🔒 **Your post has been temporarily filtered and is waiting for you to complete this quick 1-minute verification quiz:**\n🔗 **Take your Culture Quiz here: ${quizPost.url}**\n\n### How to verify:\n1. Click the quiz link above to open the secure, interactive quiz inside Reddit.\n2. Answer the brief questions about our subreddit rules (you need to get at least **${correctQuestionsCount} out of ${totalQuestions}** correct).\n3. Once you pass, your original post will automatically be approved and published, and you'll receive the exclusive **"Cultural Contributor"** user flair! 🎉\n\n*Note: Your post will remain hidden until the quiz is completed. This link is private to you and will expire in 12 hours.*\n\nWe look forward to your contributions to the community!\n\nBest regards,\nThe r/${subredditName} Mod Team`
     });
 
 

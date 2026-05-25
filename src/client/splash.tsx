@@ -65,10 +65,13 @@ export function Splash() {
           src="/closed.jpg"
           alt="Closed"
         />
-        <div className="flex flex-col items-center gap-2">
-          <h1 className="text-2xl font-bold text-center text-gray-900 dark:text-white">
-            You are not authorized to take this quiz
+        <div className="flex flex-col items-center gap-2 px-6 text-center max-w-md">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            Quiz Access Restricted
           </h1>
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            To keep verification secure, Culture Quizzes can only be completed by the author of the post. If you're looking for our community feed, click the button below to head back!
+          </p>
         </div>
         <button
           className="flex items-center justify-center bg-[#d93900] dark:bg-orange-600 text-white w-auto h-10 rounded-full cursor-pointer transition-colors px-4 hover:bg-[#c23300] dark:hover:bg-orange-700"
@@ -98,10 +101,13 @@ export function Splash() {
           src="/failed.gif"
           alt="failed"
         />
-        <div className="flex flex-col items-center gap-2">
-          <h1 className="text-2xl font-bold text-center text-gray-900 dark:text-white max-w-md">
-            {quizStatus.message}
+        <div className="flex flex-col items-center gap-2 px-6 text-center max-w-md">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            Almost There! Culture Check Failed ✏️
           </h1>
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            To keep our community high-quality, please review our guidelines. Don't worry—you can simply submit your post again to receive a fresh quiz link!
+          </p>
         </div>
       </div>
     )
@@ -135,10 +141,13 @@ export function Splash() {
           src="/passed.gif"
           alt="passed"
         />
-        <div className="flex flex-col items-center gap-2">
-          <h1 className="text-2xl font-bold text-center text-gray-900 dark:text-white max-w-md">
-            {quizStatus.message}
+        <div className="flex flex-col items-center gap-2 px-6 text-center max-w-md">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            Verification Successful! 🎉
           </h1>
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            Your post has been approved and is now live! We've also granted you the "Cultural Contributor" user flair. Welcome as an official contributor!
+          </p>
         </div>
       </div>
     )
@@ -151,10 +160,13 @@ export function Splash() {
         src="/open.jpg"
         alt="Open"
       />
-      <div className="flex flex-col items-center gap-2">
-        <h1 className="text-2xl font-bold text-center text-gray-900 dark:text-white max-w-md">
-          Pass the quiz on subreddit rules to become cultural contributor
+      <div className="flex flex-col items-center gap-2 px-6 text-center max-w-md">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+          Welcome to r/{subredditName} Culture Check!
         </h1>
+        <p className="text-sm text-gray-600 dark:text-gray-400">
+          To publish your post, take a quick 1-minute quiz about our community rules. Once you pass, your post is automatically approved, and you'll earn the exclusive "Cultural Contributor" user flair!
+        </p>
       </div>
       <button
         className="flex items-center justify-center bg-[#d93900] dark:bg-orange-600 text-white w-auto h-10 rounded-full cursor-pointer transition-colors px-4 hover:bg-[#c23300] dark:hover:bg-orange-700"

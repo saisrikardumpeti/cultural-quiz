@@ -158,6 +158,6 @@ export async function GenerateQuiz(rules: MappedRules[]): Promise<QuizData | nul
     return null
 
   } catch (error) {
-    throw new Error(`Unable to generate quiz. ${error}`)
+    throw new Error(`Unable to generate quiz. ${error}`, { cause: error })
   }
 }
