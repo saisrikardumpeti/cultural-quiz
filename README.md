@@ -34,44 +34,7 @@ Culture Guide creates a supportive **friction-then-reward** loop that onboarding
 
 Here is a step-by-step sequence of how the Culture Guide seamlessly intercepts, verifies, and rewards new users:
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Subreddit Member
-    participant Reddit as Reddit Platform
-    participant Backend as Culture Guide Backend
-    participant AI as OpenAI API
-    participant DB as Redis State
-
-    User->>Reddit: Submits a new post
-    Note over Reddit,Backend: PostCreate Trigger Fires
-    Backend->>Reddit: 1. Instantly removes original post (pending check)
-    Backend->>DB: 2. Fetches cached rule questions
-    alt Question Bank is low (< Threshold)
-        Backend->>Reddit: Fetches current Subreddit Rules
-        Backend->>AI: Generates fresh rules-based questions
-        Backend->>DB: Appends questions to Question Bank
-    end
-    Backend->>Reddit: 3. Submits "Ghost" Quiz Post & immediately removes it from feed
-    Backend->>DB: 4. Saves quiz data & associates with user/post
-    Backend->>Reddit: 5. Sends private link via Modmail
-    Reddit-->>User: Delivers Modmail notification with Quiz URL
-    
-    User->>Reddit: Clicks Quiz Link (opens custom Devvit Web frame)
-    Reddit->>Backend: Loads React Splash / Game (Client/Server handshake)
-    Backend->>DB: Validates session (identity-lock & expiration check)
-    User->>Backend: Submits completed answers
-    
-    alt Quiz Passed
-        Backend->>Reddit: Approves original post (makes it public)
-        Backend->>Reddit: Grants "Cultural Contributor" flair
-        Backend->>DB: Marks quiz status as "passed"
-        Backend-->>User: Displays "Verification Successful! 🎉"
-    else Quiz Failed
-        Backend->>DB: Marks quiz status as "failed"
-        Backend-->>User: Displays review feedback (explanations of rules)
-    end
-```
+![image](./.github/images/flowchart.png)
 
 ### 1. The Intercept
 When an unverified user submits a post, our backend `PostCreate` trigger instantly filters the post, removing it from the public feed to protect community sanity while verification is pending.
