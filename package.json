@@ -20,7 +20,7 @@
   "dependencies": {
     "@devvit/start": "0.12.22",
     "@devvit/web": "0.12.22",
-    "@hono/node-server": "2.0.3",
+    "@hono/node-server": "2.0.4",
     "devvit": "0.12.22",
     "hono": "4.12.21",
     "openai": "^6.39.0",
